@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - "chess/fen.txt"
+      - "chess/game.pgn"
 
 permissions:
   contents: write
 
 jobs:
   best-move:
+    # Engine-response PGN commits are ignored to prevent a relay loop.
+    if: ${{ !startsWith(github.event.head_commit.message, 'chess: record Stockfish move') }}
     # Slim runners start faster; avoid checkout and use GitHub's Contents API.
     runs-on: ubuntu-slim
     timeout-minutes: 2
@@ -51,6 +53,7 @@ jobs:
           import urllib.request
           import urllib.error
           import shutil
+          import io
           import chess
           import chess.engine
 
@@ -72,16 +75,20 @@ jobs:
               with urllib.request.urlopen(req, timeout=15) as response:
                   return json.loads(response.read().decode())
 
-          # Fetch the current FEN and result-file SHA without cloning the repo.
-          fen_file = request("chess/fen.txt?ref=main")
-          fen = base64.b64decode(fen_file["content"]).decode().strip()
-          if not fen:
-              raise SystemExit("chess/fen.txt is empty")
+          # The PGN is the source of truth; derive the current position from its moves.
+          pgn_file = request("chess/game.pgn?ref=main")
+          pgn_text = base64.b64decode(pgn_file["content"]).decode()
+          game = chess.pgn.read_game(io.StringIO(pgn_text))
+          if game is None or game.errors:
+              raise SystemExit("Invalid or empty PGN")
+          board = game.end().board()
+          if board.is_game_over():
+              raise SystemExit("Game is already over")
+          fen = board.fen()
 
           result_file = request("chess/result.json?ref=main")
           result_sha = result_file["sha"]
 
-          board = chess.Board(fen)
           engine_path = "/tmp/chess-deps/bin/stockfish"
           started = time.monotonic()
           engine = chess.engine.SimpleEngine.popen_uci(engine_path)
@@ -111,6 +118,7 @@ jobs:
               score_cp = score.white().score() if score else None
               payload = {
                   "fen": fen,
+              "pgnSha": pgn_file["sha"],
                   "uci": move.uci(),
                   "san": san,
                   "bestmove": move.uci(),
