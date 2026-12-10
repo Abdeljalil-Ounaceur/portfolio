@@ -100,24 +100,39 @@ jobs:
                   "Threads": 1,
                   "Hash": 32,
               })
-              search_started = time.monotonic()
-              infos = engine.analyse(board, chess.engine.Limit(time=0.5), multipv=5)
-              search_ms = round((time.monotonic() - search_started) * 1000)
-              info = infos[0]
-              move = info["pv"][0]
+
+              # First search: Stockfish chooses its reply for the side to move.
+              move_search_started = time.monotonic()
+              move_infos = engine.analyse(board, chess.engine.Limit(time=0.5), multipv=1)
+              move_search_ms = round((time.monotonic() - move_search_started) * 1000)
+              move_info = move_infos[0]
+              move = move_info["pv"][0]
               san = board.san(move)
+              move_score = move_info.get("score")
+              move_score_cp = move_score.white().score() if move_score else None
+              move_depth = move_info.get("depth")
+              reply_fen = board.copy()
+              reply_fen.push(move)
+
+              # Second search: analyze the position after Stockfish's move,
+              # so these five candidates are for the human's next turn.
+              candidate_search_started = time.monotonic()
+              candidate_infos = engine.analyse(
+                  reply_fen, chess.engine.Limit(time=0.5), multipv=5
+              )
+              candidate_search_ms = round((time.monotonic() - candidate_search_started) * 1000)
 
               def make_candidate(candidate):
                   candidate_move = candidate["pv"][0]
                   pv_uci, pv_san = [], []
-                  pv_board = board.copy()
+                  pv_board = reply_fen.copy()
                   for pv_move in candidate.get("pv", [])[:16]:
                       pv_uci.append(pv_move.uci())
                       pv_san.append(pv_board.san(pv_move))
                       pv_board.push(pv_move)
                   candidate_score = candidate.get("score")
                   return {
-                      "san": board.san(candidate_move),
+                      "san": reply_fen.san(candidate_move),
                       "uci": candidate_move.uci(),
                       "scoreCp": candidate_score.white().score() if candidate_score else None,
                       "depth": candidate.get("depth"),
@@ -125,27 +140,30 @@ jobs:
                       "pvSan": pv_san
                   }
 
-              candidates = [make_candidate(candidate) for candidate in infos]
-              pv_uci, pv_san = candidates[0]["pv"], candidates[0]["pvSan"]
-              score = info.get("score")
-              score_cp = score.white().score() if score else None
+              candidates = [make_candidate(candidate) for candidate in candidate_infos]
+              top_candidate = candidate_infos[0]
+              top_pv = candidates[0]
               payload = {
                   "fen": fen,
-              "pgnSha": pgn_file["sha"],
+                  "replyFen": reply_fen.fen(),
+                  "pgnSha": pgn_file["sha"],
                   "uci": move.uci(),
                   "san": san,
                   "bestmove": move.uci(),
                   "engine": "Stockfish (local UCI, Elo limit 1600)",
                   "targetElo": 1600,
-                  "depth": info.get("depth"),
-                  "scoreCp": score_cp,
-                  "mateIn": score.white().mate() if score else None,
-                  "pv": pv_uci,
-                  "pvSan": pv_san,
+                  "depth": move_depth,
+                  "scoreCp": move_score_cp,
+                  "mateIn": move_score.white().mate() if move_score else None,
+                  "pv": top_pv["pv"],
+                  "pvSan": top_pv["pvSan"],
                   "candidates": candidates,
+                  "candidateDepth": top_candidate.get("depth"),
                   "timingsMs": {
                       "engineStartup": startup_ms,
-                      "search": search_ms
+                      "moveSearch": move_search_ms,
+                      "candidateSearch": candidate_search_ms,
+                      "searchTotal": move_search_ms + candidate_search_ms
                   }
               }
           finally:
