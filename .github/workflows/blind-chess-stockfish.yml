@@ -7,7 +7,7 @@ on:
       - "chess/fen.txt"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   best-move:
@@ -18,16 +18,16 @@ jobs:
 
       - name: Install Stockfish and chess notation support
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y stockfish
-          python3 -m pip install --user --break-system-packages python-chess
+          # GitHub's Ubuntu runner image already has package indexes; avoid
+          # the expensive apt-get update on every move.
+          sudo apt-get install -y --no-install-recommends stockfish
+          python3 -m pip install --user --break-system-packages --quiet python-chess
 
       - name: Play at approximately 1600 Elo
         run: |
           python3 - <<'PY'
           import chess
           import json
-          import os
           import shutil
           import subprocess
 
@@ -43,7 +43,7 @@ jobs:
           )
 
           def send(command):
-              engine.stdin.write(command + "\n")
+              engine.stdin.write(command + "\\n")
               engine.stdin.flush()
 
           def wait_for(token):
@@ -112,10 +112,13 @@ jobs:
           print(json.dumps(payload))
           PY
 
-      - name: Upload engine result
-        uses: actions/upload-artifact@v4
-        with:
-          name: stockfish-result
-          path: chess/result.json
-          if-no-files-found: error
-          retention-days: 3
+      - name: Publish result directly to the repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CONTENT="$(base64 -w0 chess/result.json)"
+          gh api "repos/${GITHUB_REPOSITORY}/contents/chess/result.json" \
+            --method PUT \
+            -f message="chess: publish Stockfish move" \
+            -f content="$CONTENT" \
+            -f branch="main"
