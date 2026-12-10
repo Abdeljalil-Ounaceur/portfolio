@@ -117,8 +117,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           CONTENT="$(base64 -w0 chess/result.json)"
-          gh api "repos/${GITHUB_REPOSITORY}/contents/chess/result.json" \
+          API_PATH="repos/${GITHUB_REPOSITORY}/contents/chess/result.json"
+          EXISTING_SHA="$(gh api "$API_PATH" --jq .sha)"
+          gh api "$API_PATH" \
             --method PUT \
             -f message="chess: publish Stockfish move" \
             -f content="$CONTENT" \
+            -f sha="$EXISTING_SHA" \
             -f branch="main"
