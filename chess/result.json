@@ -1,38 +1,26 @@
 {
-  "fen": "r1bqkb1r/pp1ppp1p/2n2np1/8/4P3/2N1Q3/PPPB1PPP/R3KBNR b KQkq - 3 6",
-  "pgnSha": "f22cc8e859cfbb1e26c81f09750b62e84fa3ec9b",
-  "uci": "f8g7",
-  "san": "Bg7",
-  "bestmove": "f8g7",
+  "fen": "r1bqk2r/pp1pppbp/2n2np1/8/4P3/2N1Q3/PPPB1PPP/R3KBNR w KQkq - 4 7",
+  "pgnSha": "60aeab801cbc1ad2e2b701a3424e9af09641d0b8",
+  "uci": "c3d5",
+  "san": "Nd5",
+  "bestmove": "c3d5",
   "engine": "Stockfish (local UCI, Elo limit 1600)",
   "targetElo": 1600,
-  "depth": 12,
-  "scoreCp": -6,
+  "depth": 10,
+  "scoreCp": 7,
   "mateIn": null,
   "pv": [
-    "f8g7",
     "c3d5",
-    "e8g8",
-    "e1c1",
     "d7d6",
-    "d5f6",
-    "g7f6",
-    "h2h4",
-    "c8g4"
+    "d2c3"
   ],
   "pvSan": [
-    "Bg7",
     "Nd5",
-    "O-O",
-    "O-O-O",
     "d6",
-    "Nxf6+",
-    "Bxf6",
-    "h4",
-    "Bg4"
+    "Bc3"
   ],
   "timingsMs": {
-    "engineStartup": 207,
-    "search": 516
+    "engineStartup": 744,
+    "search": 607
   }
 }
