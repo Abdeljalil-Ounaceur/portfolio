@@ -12,7 +12,7 @@ permissions:
 jobs:
   best-move:
     # Slim runners start faster; avoid checkout and use GitHub's Contents API.
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       - name: Install minimal engine dependencies
