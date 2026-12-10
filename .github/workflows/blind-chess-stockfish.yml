@@ -1,0 +1,59 @@
+name: Blind Chess Stockfish Relay
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "chess/fen.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  best-move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Stockfish and python-chess
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y stockfish python3-pip
+          python3 -m pip install --break-system-packages python-chess
+      - name: Calculate best move
+        run: |
+          cat > /tmp/best_move.py <<'PY'
+          import chess
+          import chess.engine
+          import json
+          import shutil
+
+          with open("chess/fen.txt", encoding="utf-8") as f:
+              fen = f.read().strip()
+
+          board = chess.Board(fen)
+          if not board.is_valid():
+              raise SystemExit(f"Invalid chess position: {board.status()}")
+
+          engine_path = shutil.which("stockfish") or "/usr/games/stockfish"
+          with chess.engine.SimpleEngine.popen_uci(engine_path) as engine:
+              result = engine.play(board, chess.engine.Limit(time=3.0))
+              payload = {
+                  "fen": fen,
+                  "uci": result.move.uci(),
+                  "san": board.san(result.move),
+                  "bestmove": result.move.uci(),
+                  "engine": "Stockfish",
+              }
+              with open("chess/result.json", "w", encoding="utf-8") as out:
+                  json.dump(payload, out, indent=2)
+              print(json.dumps(payload))
+          PY
+          python3 /tmp/best_move.py
+      - name: Upload engine result
+        uses: actions/upload-artifact@v4
+        with:
+          name: stockfish-result
+          path: chess/result.json
+          if-no-files-found: error
+          retention-days: 3
