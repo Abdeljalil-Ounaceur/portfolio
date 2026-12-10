@@ -1,38 +1,134 @@
 {
   "fen": "r2q1rk1/pp2ppbp/2n1bnp1/8/4P3/2PB3P/P1PB1PP1/2KRQ1NR w - - 1 12",
-  "pgnSha": "b0b59dc29e99e20a97c5b4166c3840b5103e5036",
+  "pgnSha": "f7dcaf1dc0b4594a614813cf8a15b06074aa0415",
   "uci": "c3c4",
   "san": "c4",
   "bestmove": "c3c4",
   "engine": "Stockfish (local UCI, Elo limit 1600)",
   "targetElo": 1600,
   "depth": 15,
-  "scoreCp": -567,
+  "scoreCp": -605,
   "mateIn": null,
   "pv": [
     "c3c4",
     "d8b6",
-    "g1f3",
+    "e4e5",
     "f6d7",
-    "d2c3",
+    "f2f4",
+    "f8d8",
+    "g1f3",
     "d7c5",
-    "c3g7",
-    "g8g7",
-    "f3g5"
+    "d2c3"
   ],
   "pvSan": [
     "c4",
     "Qb6",
-    "Nf3",
+    "e5",
     "Nd7",
-    "Bc3",
+    "f4",
+    "Rfd8",
+    "Nf3",
     "Nc5",
-    "Bxg7",
-    "Kxg7",
-    "Ng5"
+    "Bc3"
+  ],
+  "candidates": [
+    {
+      "san": "c4",
+      "uci": "c3c4",
+      "scoreCp": -605,
+      "depth": 15,
+      "pv": [
+        "c3c4",
+        "d8b6",
+        "e4e5",
+        "f6d7",
+        "f2f4",
+        "f8d8",
+        "g1f3",
+        "d7c5",
+        "d2c3"
+      ],
+      "pvSan": [
+        "c4",
+        "Qb6",
+        "e5",
+        "Nd7",
+        "f4",
+        "Rfd8",
+        "Nf3",
+        "Nc5",
+        "Bc3"
+      ]
+    },
+    {
+      "san": "Ne2",
+      "uci": "g1e2",
+      "scoreCp": -655,
+      "depth": 15,
+      "pv": [
+        "g1e2",
+        "d8a5",
+        "c3c4",
+        "a5a2",
+        "d2c3",
+        "e6c4",
+        "d3c4",
+        "a2c4",
+        "g2g4",
+        "f8d8",
+        "d1d8",
+        "a8d8",
+        "c3f6"
+      ],
+      "pvSan": [
+        "Ne2",
+        "Qa5",
+        "c4",
+        "Qxa2",
+        "Bc3",
+        "Bxc4",
+        "Bxc4",
+        "Qxc4",
+        "g4",
+        "Rfd8",
+        "Rxd8+",
+        "Rxd8",
+        "Bxf6"
+      ]
+    },
+    {
+      "san": "a4",
+      "uci": "a2a4",
+      "scoreCp": -647,
+      "depth": 14,
+      "pv": [
+        "a2a4",
+        "d8a5",
+        "c3c4",
+        "a5a4",
+        "d2c3",
+        "e6c4",
+        "g1e2",
+        "a4a3",
+        "c3b2",
+        "a3a6"
+      ],
+      "pvSan": [
+        "a4",
+        "Qa5",
+        "c4",
+        "Qxa4",
+        "Bc3",
+        "Bxc4",
+        "Ne2",
+        "Qa3+",
+        "Bb2",
+        "Qa6"
+      ]
+    }
   ],
   "timingsMs": {
-    "engineStartup": 247,
-    "search": 510
+    "engineStartup": 159,
+    "search": 513
   }
 }
