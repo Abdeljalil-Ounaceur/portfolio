@@ -99,7 +99,6 @@ jobs:
                   "UCI_Elo": 1600,
                   "Threads": 1,
                   "Hash": 32,
-                  "MultiPV": 3
               })
               search_started = time.monotonic()
               infos = engine.analyse(board, chess.engine.Limit(time=0.5), multipv=3)
@@ -143,6 +142,7 @@ jobs:
                   "mateIn": score.white().mate() if score else None,
                   "pv": pv_uci,
                   "pvSan": pv_san,
+                  "candidates": candidates,
                   "timingsMs": {
                       "engineStartup": startup_ms,
                       "search": search_ms
