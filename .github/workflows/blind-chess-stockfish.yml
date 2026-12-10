@@ -12,58 +12,61 @@ permissions:
 jobs:
   best-move:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install Stockfish and python-chess
+      - name: Query ChessVox Stockfish API
         run: |
-          sudo apt-get install -y stockfish || (sudo apt-get update && sudo apt-get install -y stockfish)
-          python -m pip install python-chess
-
-      - name: Calculate best move
-        run: |
-          cat > /tmp/best_move.py <<'PY'
-          import chess
-          import chess.engine
-          import chess.pgn
+          python3 - <<'PY'
           import json
-          import shutil
+          import time
+          import urllib.parse
+          import urllib.request
+          import urllib.error
 
-          if __import__("os").path.exists("chess/game.pgn"):
-              with open("chess/game.pgn", encoding="utf-8") as f:
-                  game = chess.pgn.read_game(f)
-              if game is None or game.errors:
-                  raise SystemExit(f"Invalid PGN: {game.errors if game else 'empty file'}")
-              board = game.end().board()
+          with open("chess/fen.txt", encoding="utf-8") as f:
+              fen = f.read().strip()
+          if not fen:
+              raise SystemExit("chess/fen.txt is empty")
+
+          params = urllib.parse.urlencode({"fen": fen, "depth": 12})
+          url = "https://chessvox.com/api/v1/best-move?" + params
+          request = urllib.request.Request(url, headers={"User-Agent": "BlindChessRelay/1.0"})
+
+          try:
+              with urllib.request.urlopen(request, timeout=25) as response:
+                  data = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              if exc.code == 429:
+                  wait = int(exc.headers.get("Retry-After", "60"))
+                  raise SystemExit(f"ChessVox rate limit reached; retry after {wait}s")
+              raise
+
+          move = data.get("bestMove")
+          if data.get("gameOver"):
+              payload = {"fen": fen, "gameOver": True, "result": data.get("result"), "engine": "ChessVox Stockfish 19"}
+          elif not isinstance(move, dict) or not move.get("uci") or not move.get("san"):
+              raise SystemExit(f"Unexpected ChessVox response: {data}")
+
           else:
-              with open("chess/fen.txt", encoding="utf-8") as f:
-                  board = chess.Board(f.read().strip())
-
-          if not board.is_valid():
-              raise SystemExit(f"Invalid chess position: {board.status()}")
-          if board.is_game_over():
-              raise SystemExit(f"Game is over: {board.result()}")
-
-          engine_path = shutil.which("stockfish") or "/usr/games/stockfish"
-          with chess.engine.SimpleEngine.popen_uci(engine_path) as engine:
-              result = engine.play(board, chess.engine.Limit(time=3.0))
               payload = {
-                  "fen": board.fen(),
-                  "uci": result.move.uci(),
-                  "san": board.san(result.move),
-                  "bestmove": result.move.uci(),
-                  "engine": "Stockfish",
+                  "fen": fen,
+                  "uci": move["uci"],
+                  "san": move["san"],
+                  "bestmove": move["uci"],
+                  "engine": "ChessVox Stockfish 19",
+                  "depth": data.get("depth"),
+                  "scoreCp": data.get("scoreCp"),
+                  "mateIn": data.get("mateIn"),
+                  "pv": data.get("pv"),
+                  "credit": data.get("credit"),
               }
-              with open("chess/result.json", "w", encoding="utf-8") as out:
-                  json.dump(payload, out, indent=2)
-              print(json.dumps(payload))
+
+          with open("chess/result.json", "w", encoding="utf-8") as out:
+              json.dump(payload, out, indent=2)
+          print(json.dumps(payload))
           PY
-          python /tmp/best_move.py
 
       - name: Upload engine result
         uses: actions/upload-artifact@v4
