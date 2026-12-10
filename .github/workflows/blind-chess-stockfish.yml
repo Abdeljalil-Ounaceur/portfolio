@@ -55,6 +55,7 @@ jobs:
           import shutil
           import io
           import chess
+          import chess.pgn
           import chess.engine
 
           token = os.environ["GH_TOKEN"]
