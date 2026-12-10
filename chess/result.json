@@ -5,39 +5,39 @@
   "bestmove": "e4d2",
   "engine": "Stockfish (local UCI, Elo limit 1600)",
   "targetElo": 1600,
-  "depth": 14,
-  "scoreCp": 40,
+  "depth": 13,
+  "scoreCp": 44,
   "mateIn": null,
   "pv": [
     "e4d2",
     "c1d2",
     "e8g8",
     "d2g5",
-    "f7f6",
+    "d8d7",
+    "d1d2",
+    "a8e8",
     "g5h4",
-    "f8e8",
-    "h4g3",
-    "e6f7",
-    "e2d3",
-    "e8e1",
-    "f3e1"
+    "e6f5",
+    "e2b5",
+    "f5e4",
+    "h4g3"
   ],
   "pvSan": [
     "Nxd2",
     "Bxd2",
     "O-O",
     "Bg5",
-    "f6",
+    "Qd7",
+    "Qd2",
+    "Rae8",
     "Bh4",
-    "Re8",
-    "Bg3",
-    "Bf7",
-    "Bd3",
-    "Rxe1+",
-    "Nxe1"
+    "Bf5",
+    "Bb5",
+    "Be4",
+    "Bg3"
   ],
   "timingsMs": {
-    "engineStartup": 120,
-    "search": 509
+    "engineStartup": 168,
+    "search": 533
   }
 }
