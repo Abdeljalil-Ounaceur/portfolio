@@ -98,21 +98,36 @@ jobs:
                   "UCI_LimitStrength": True,
                   "UCI_Elo": 1600,
                   "Threads": 1,
-                  "Hash": 32
+                  "Hash": 32,
+                  "MultiPV": 3
               })
               search_started = time.monotonic()
-              info = engine.analyse(board, chess.engine.Limit(time=0.5))
+              infos = engine.analyse(board, chess.engine.Limit(time=0.5), multipv=3)
               search_ms = round((time.monotonic() - search_started) * 1000)
+              info = infos[0]
               move = info["pv"][0]
               san = board.san(move)
 
-              pv_uci, pv_san = [], []
-              pv_board = board.copy()
-              for pv_move in info.get("pv", [])[:16]:
-                  pv_uci.append(pv_move.uci())
-                  pv_san.append(pv_board.san(pv_move))
-                  pv_board.push(pv_move)
+              def make_candidate(candidate):
+                  candidate_move = candidate["pv"][0]
+                  pv_uci, pv_san = [], []
+                  pv_board = board.copy()
+                  for pv_move in candidate.get("pv", [])[:16]:
+                      pv_uci.append(pv_move.uci())
+                      pv_san.append(pv_board.san(pv_move))
+                      pv_board.push(pv_move)
+                  candidate_score = candidate.get("score")
+                  return {
+                      "san": board.san(candidate_move),
+                      "uci": candidate_move.uci(),
+                      "scoreCp": candidate_score.white().score() if candidate_score else None,
+                      "depth": candidate.get("depth"),
+                      "pv": pv_uci,
+                      "pvSan": pv_san
+                  }
 
+              candidates = [make_candidate(candidate) for candidate in infos]
+              pv_uci, pv_san = candidates[0]["pv"], candidates[0]["pvSan"]
               score = info.get("score")
               score_cp = score.white().score() if score else None
               payload = {
