@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "chess/fen.txt"
+      - "chess/game.pgn"
 
 permissions:
   contents: read
@@ -15,31 +16,46 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
       - name: Install Stockfish and python-chess
         run: |
-          sudo apt-get update
-          sudo apt-get install -y stockfish python3-pip
-          python3 -m pip install --break-system-packages python-chess
+          sudo apt-get install -y stockfish || (sudo apt-get update && sudo apt-get install -y stockfish)
+          python -m pip install python-chess
+
       - name: Calculate best move
         run: |
           cat > /tmp/best_move.py <<'PY'
           import chess
           import chess.engine
+          import chess.pgn
           import json
           import shutil
 
-          with open("chess/fen.txt", encoding="utf-8") as f:
-              fen = f.read().strip()
+          if __import__("os").path.exists("chess/game.pgn"):
+              with open("chess/game.pgn", encoding="utf-8") as f:
+                  game = chess.pgn.read_game(f)
+              if game is None or game.errors:
+                  raise SystemExit(f"Invalid PGN: {game.errors if game else 'empty file'}")
+              board = game.end().board()
+          else:
+              with open("chess/fen.txt", encoding="utf-8") as f:
+                  board = chess.Board(f.read().strip())
 
-          board = chess.Board(fen)
           if not board.is_valid():
               raise SystemExit(f"Invalid chess position: {board.status()}")
+          if board.is_game_over():
+              raise SystemExit(f"Game is over: {board.result()}")
 
           engine_path = shutil.which("stockfish") or "/usr/games/stockfish"
           with chess.engine.SimpleEngine.popen_uci(engine_path) as engine:
               result = engine.play(board, chess.engine.Limit(time=3.0))
               payload = {
-                  "fen": fen,
+                  "fen": board.fen(),
                   "uci": result.move.uci(),
                   "san": board.san(result.move),
                   "bestmove": result.move.uci(),
@@ -49,7 +65,8 @@ jobs:
                   json.dump(payload, out, indent=2)
               print(json.dumps(payload))
           PY
-          python3 /tmp/best_move.py
+          python /tmp/best_move.py
+
       - name: Upload engine result
         uses: actions/upload-artifact@v4
         with:
