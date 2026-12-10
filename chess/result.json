@@ -1,43 +1,45 @@
 {
-  "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
-  "uci": "c7c5",
-  "san": "c5",
-  "bestmove": "c7c5",
+  "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+  "uci": "b1c3",
+  "san": "Nc3",
+  "bestmove": "b1c3",
   "engine": "Stockfish (local UCI, Elo limit 1600)",
   "targetElo": 1600,
-  "depth": 14,
-  "scoreCp": 16,
+  "depth": 12,
+  "scoreCp": 23,
   "mateIn": null,
   "pv": [
-    "c7c5",
-    "g1f3",
-    "d7d6",
     "b1c3",
+    "d7d6",
+    "g1f3",
     "g8f6",
+    "h2h3",
+    "g7g6",
     "d2d4",
     "c5d4",
-    "f1b5",
-    "c8d7",
-    "d1d4",
+    "f3d4",
+    "f8g7",
+    "f1c4",
     "b8c6",
-    "b5c6"
+    "c1e3"
   ],
   "pvSan": [
-    "c5",
-    "Nf3",
-    "d6",
     "Nc3",
+    "d6",
+    "Nf3",
     "Nf6",
+    "h3",
+    "g6",
     "d4",
     "cxd4",
-    "Bb5+",
-    "Bd7",
-    "Qxd4",
+    "Nxd4",
+    "Bg7",
+    "Bc4",
     "Nc6",
-    "Bxc6"
+    "Be3"
   ],
   "timingsMs": {
-    "engineStartup": 148,
-    "search": 508
+    "engineStartup": 309,
+    "search": 537
   }
 }
