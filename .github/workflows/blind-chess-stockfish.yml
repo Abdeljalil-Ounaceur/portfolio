@@ -3,8 +3,6 @@ name: Blind Chess Stockfish Fast Relay
 on:
   push:
     branches: [main]
-    paths:
-      - "chess/game.pgn"
 
 permissions:
   contents: write
@@ -12,7 +10,7 @@ permissions:
 jobs:
   best-move:
     # Engine-response PGN commits are ignored to prevent a relay loop.
-    if: ${{ !startsWith(github.event.head_commit.message, 'chess: record Stockfish move') }}
+    if: ${{ startsWith(github.event.head_commit.message, 'chess: record user move') || startsWith(github.event.head_commit.message, 'chess: retry Stockfish analysis') }}
     # Slim runners start faster; avoid checkout and use GitHub's Contents API.
     runs-on: ubuntu-slim
     timeout-minutes: 2
