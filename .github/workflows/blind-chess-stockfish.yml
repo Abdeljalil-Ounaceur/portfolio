@@ -43,7 +43,7 @@ jobs:
           )
 
           def send(command):
-              engine.stdin.write(command + "\\n")
+              engine.stdin.write(command + "\n")
               engine.stdin.flush()
 
           def wait_for(token):
