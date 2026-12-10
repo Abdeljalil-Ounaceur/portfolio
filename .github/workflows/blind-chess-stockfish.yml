@@ -15,17 +15,34 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
-      - name: Install minimal engine dependencies
+      - name: Restore cached Stockfish and python-chess
+        id: chess-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/chess-deps
+          key: stockfish-deps-ubuntu24-v1
+
+      - name: Install engine dependencies on cache miss
+        if: steps.chess-cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get install -y --no-install-recommends stockfish
-          python3 -m pip install --quiet --target /tmp/pydeps python-chess
+          mkdir -p /tmp/chess-deps/bin /tmp/chess-deps/pydeps
+          cp /usr/games/stockfish /tmp/chess-deps/bin/stockfish
+          python3 -m pip install --quiet --target /tmp/chess-deps/pydeps python-chess
+
+      - name: Save engine dependency cache
+        if: steps.chess-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/chess-deps
+          key: stockfish-deps-ubuntu24-v1
 
       - name: Read position, run Stockfish, and publish result
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          export PYTHONPATH="/tmp/pydeps:${PYTHONPATH:-}"
+          export PYTHONPATH="/tmp/chess-deps/pydeps:${PYTHONPATH:-}"
           python3 - <<'PY'
           import base64
           import json
@@ -65,7 +82,7 @@ jobs:
           result_sha = result_file["sha"]
 
           board = chess.Board(fen)
-          engine_path = shutil.which("stockfish") or "/usr/games/stockfish"
+          engine_path = "/tmp/chess-deps/bin/stockfish"
           started = time.monotonic()
           engine = chess.engine.SimpleEngine.popen_uci(engine_path)
           startup_ms = round((time.monotonic() - started) * 1000)
