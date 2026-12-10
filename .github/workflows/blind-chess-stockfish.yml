@@ -17,13 +17,15 @@ jobs:
     steps:
       - name: Install minimal engine dependencies
         run: |
-          sudo apt-get install -y --no-install-recommends stockfish python3-chess
+          sudo apt-get install -y --no-install-recommends stockfish
+          python3 -m pip install --quiet --target /tmp/pydeps python-chess
 
       - name: Read position, run Stockfish, and publish result
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
         run: |
+          export PYTHONPATH="/tmp/pydeps:${PYTHONPATH:-}"
           python3 - <<'PY'
           import base64
           import json
