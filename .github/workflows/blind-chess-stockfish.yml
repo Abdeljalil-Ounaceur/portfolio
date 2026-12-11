@@ -122,6 +122,31 @@ jobs:
               )
               candidate_search_ms = round((time.monotonic() - candidate_search_started) * 1000)
 
+              def wdl_percent(score, position):
+                  if score is None:
+                      return None
+                  # Stockfish's calibrated WDL model; probabilities are estimates,
+                  # not guarantees. Always report from White's perspective.
+                  wdl = score.wdl(model="sf", ply=position.ply()).white()
+                  total = wdl.wins + wdl.draws + wdl.losses
+                  if not total:
+                      return None
+                  return {
+                      "whiteWin": round(100 * wdl.wins / total, 1),
+                      "draw": round(100 * wdl.draws / total, 1),
+                      "blackWin": round(100 * wdl.losses / total, 1)
+                  }
+
+              def board_text(position):
+                  rows = []
+                  for rank in range(7, -1, -1):
+                      cells = []
+                      for file_index in range(8):
+                          piece = position.piece_at(chess.square(file_index, rank))
+                          cells.append(piece.symbol() if piece else ".")
+                      rows.append(f"{rank + 1} | " + " ".join(cells))
+                  return "\\n".join(rows + ["    a b c d e f g h"])
+
               def make_candidate(candidate):
                   candidate_move = candidate["pv"][0]
                   pv_uci, pv_san = [], []
@@ -131,21 +156,34 @@ jobs:
                       pv_san.append(pv_board.san(pv_move))
                       pv_board.push(pv_move)
                   candidate_score = candidate.get("score")
+                  line = " ".join(pv_san)
                   return {
                       "san": reply_fen.san(candidate_move),
                       "uci": candidate_move.uci(),
                       "scoreCp": candidate_score.white().score() if candidate_score else None,
+                      "wdl": wdl_percent(candidate_score, reply_fen),
                       "depth": candidate.get("depth"),
                       "pv": pv_uci,
-                      "pvSan": pv_san
+                      "pvSan": pv_san,
+                      # Stockfish does not emit natural-language explanations.
+                      # This is the engine's actual searched continuation: auditable
+                      # evidence for the recommendation, not a generated story.
+                      "why": {
+                          "type": "engine_principal_variation",
+                          "text": f"Stockfish searched this continuation: {line}",
+                          "lineSan": pv_san
+                      }
                   }
 
               candidates = [make_candidate(candidate) for candidate in candidate_infos]
               top_candidate = candidate_infos[0]
               top_pv = candidates[0]
+              position_wdl = wdl_percent(top_candidate.get("score"), reply_fen)
               payload = {
                   "fen": fen,
                   "replyFen": reply_fen.fen(),
+                  "boardText": board_text(reply_fen),
+                  "positionWdl": position_wdl,
                   "pgnSha": pgn_file["sha"],
                   "uci": move.uci(),
                   "san": san,
