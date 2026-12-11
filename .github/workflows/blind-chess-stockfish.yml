@@ -149,7 +149,7 @@ jobs:
                           piece = position.piece_at(chess.square(file_index, rank))
                           cells.append(glyphs[piece.symbol()] if piece else "·")
                       rows.append(f"{rank + 1} | " + "  ".join(cells))
-                  return "\n".join(rows + ["    a   b   c   d   e   f   g   h"])
+                  return "\n".join(rows + ["    " + "  ".join("abcdefgh")])
 
               def make_candidate(candidate):
                   candidate_move = candidate["pv"][0]
