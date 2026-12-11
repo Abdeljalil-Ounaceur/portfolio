@@ -139,13 +139,17 @@ jobs:
 
               def board_text(position):
                   rows = []
+                  glyphs = {
+                      "K": "♔", "Q": "♕", "R": "♖", "B": "♗", "N": "♘", "P": "♙",
+                      "k": "♚", "q": "♛", "r": "♜", "b": "♝", "n": "♞", "p": "♟"
+                  }
                   for rank in range(7, -1, -1):
                       cells = []
                       for file_index in range(8):
                           piece = position.piece_at(chess.square(file_index, rank))
-                          cells.append(piece.symbol() if piece else ".")
-                      rows.append(f"{rank + 1} | " + " ".join(cells))
-                  return "\n".join(rows + ["    a b c d e f g h"])
+                          cells.append(glyphs[piece.symbol()] if piece else "·")
+                      rows.append(f"{rank + 1} | " + "  ".join(cells))
+                  return "\n".join(rows + ["    a   b   c   d   e   f   g   h"])
 
               def make_candidate(candidate):
                   candidate_move = candidate["pv"][0]
