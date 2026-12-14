@@ -2,6 +2,7 @@
 [Site "ChatGPT"]
 [Date "2026.12.14"]
 [Round "-"]
+[Annotator "Stockfish Elo 1320"]
 [White "User"]
 [Black "Stockfish (1320 Elo)"]
 [Result "*"]
