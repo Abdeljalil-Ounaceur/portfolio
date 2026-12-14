@@ -80,6 +80,9 @@ jobs:
           game = chess.pgn.read_game(io.StringIO(pgn_text))
           if game is None or game.errors:
               raise SystemExit("Invalid or empty PGN")
+          if game.headers.get("Result", "*") != "*":
+              print(f"Game already finished: {game.headers['Result']}; Stockfish will not move.")
+              raise SystemExit(0)
           board = game.end().board()
           if board.is_game_over():
               raise SystemExit("Game is already over")
