@@ -1,13 +1,13 @@
 {
   "fen": "4r1k1/pp3r2/3p3p/P3b1pN/1B6/2Pqp2P/1P4P1/2Q1R2K b - - 1 35",
   "replyFen": "5rk1/pp3r2/3p3p/P3b1pN/1B6/2Pqp2P/1P4P1/2Q1R2K w - - 2 36",
-  "boardText": "8 | \u00b7  \u00b7  \u00b7  \u00b7  \u00b7  \u2656  \u2654  \u00b7\n7 | \u2659  \u2659  \u00b7  \u00b7  \u00b7  \u2656  \u00b7  \u00b7\n6 | \u00b7  \u00b7  \u00b7  \u2659  \u00b7  \u00b7  \u00b7  \u2659\n5 | \u265f  \u00b7  \u00b7  \u00b7  \u2657  \u00b7  \u2659  \u265e\n4 | \u00b7  \u265d  \u00b7  \u00b7  \u00b7  \u00b7  \u00b7  \u00b7\n3 | \u00b7  \u00b7  \u265f  \u2655  \u2659  \u00b7  \u00b7  \u265f\n2 | \u00b7  \u265f  \u00b7  \u00b7  \u00b7  \u00b7  \u265f  \u00b7\n1 | \u00b7  \u00b7  \u265b  \u00b7  \u265c  \u00b7  \u00b7  \u265a\n    a  b  c  d  e  f  g  h",
+  "boardText": "8 | ·  ·  ·  ·  ·  ♖  ♔  ·\n7 | ♙  ♙  ·  ·  ·  ♖  ·  ·\n6 | ·  ·  ·  ♙  ·  ·  ·  ♙\n5 | ♟  ·  ·  ·  ♗  ·  ♙  ♞\n4 | ·  ♝  ·  ·  ·  ·  ·  ·\n3 | ·  ·  ♟  ♕  ♙  ·  ·  ♟\n2 | ·  ♟  ·  ·  ·  ·  ♟  ·\n1 | ·  ·  ♛  ·  ♜  ·  ·  ♚\n    a  b  c  d  e  f  g  h",
   "positionWdl": {
-    "whiteWin": 0.0,
-    "draw": 0.0,
-    "blackWin": 100.0
+    "whiteWin": 0,
+    "draw": 0,
+    "blackWin": 100
   },
-  "pgnSha": "5a78ff45729f22dcf63dedb4d71ec56d9c066ece",
+  "pgnSha": "860f30722a07f236961e71881c1618fe88261ccb",
   "uci": "e8f8",
   "san": "Ref8",
   "bestmove": "e8f8",
@@ -58,9 +58,9 @@
       "uci": "e1g1",
       "scoreCp": null,
       "wdl": {
-        "whiteWin": 0.0,
-        "draw": 0.0,
-        "blackWin": 100.0
+        "whiteWin": 0,
+        "draw": 0,
+        "blackWin": 100
       },
       "depth": 18,
       "pv": [
@@ -127,9 +127,9 @@
       "uci": "h5g3",
       "scoreCp": null,
       "wdl": {
-        "whiteWin": 0.0,
-        "draw": 0.0,
-        "blackWin": 100.0
+        "whiteWin": 0,
+        "draw": 0,
+        "blackWin": 100
       },
       "depth": 18,
       "pv": [
@@ -196,9 +196,9 @@
       "uci": "h5f6",
       "scoreCp": null,
       "wdl": {
-        "whiteWin": 0.0,
-        "draw": 0.0,
-        "blackWin": 100.0
+        "whiteWin": 0,
+        "draw": 0,
+        "blackWin": 100
       },
       "depth": 18,
       "pv": [
@@ -265,9 +265,9 @@
       "uci": "h5f4",
       "scoreCp": null,
       "wdl": {
-        "whiteWin": 0.0,
-        "draw": 0.0,
-        "blackWin": 100.0
+        "whiteWin": 0,
+        "draw": 0,
+        "blackWin": 100
       },
       "depth": 18,
       "pv": [
@@ -334,9 +334,9 @@
       "uci": "h1g1",
       "scoreCp": null,
       "wdl": {
-        "whiteWin": 0.0,
-        "draw": 0.0,
-        "blackWin": 100.0
+        "whiteWin": 0,
+        "draw": 0,
+        "blackWin": 100
       },
       "depth": 18,
       "pv": [
@@ -393,5 +393,8 @@
     "moveSearch": 513,
     "candidateSearch": 503,
     "searchTotal": 1016
-  }
+  },
+  "gameResult": "0-1",
+  "termination": "White resigned",
+  "finished": true
 }
