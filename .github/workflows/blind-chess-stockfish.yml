@@ -99,7 +99,7 @@ jobs:
           try:
               engine.configure({
                   "UCI_LimitStrength": True,
-                  "UCI_Elo": 1300,
+                  "UCI_Elo": 1320,
                   "Threads": 1,
                   "Hash": 32,
               })
@@ -195,7 +195,7 @@ jobs:
                   "uci": move.uci(),
                   "san": san,
                   "bestmove": move.uci(),
-                  "engine": "Stockfish (local UCI, Elo limit 1300)",
+                  "engine": "Stockfish (local UCI, Elo limit 1320)",
                   "targetElo": 1600,
                   "depth": move_depth,
                   "scoreCp": move_score_cp,
