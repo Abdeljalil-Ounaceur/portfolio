@@ -7,4 +7,4 @@
 [Black "Stockfish (1320 Elo)"]
 [Result "*"]
 
-1. e4 c5 2. d4 cxd4 3. Qxd4 Nf6 4. Nc3 Nc6 5. Qe3 d5 6. exd5 Nxd5 7. Nxd5 *
+1. e4 c5 2. d4 cxd4 3. Qxd4 Nf6 4. Nc3 Nc6 5. Qe3 d5 6. exd5 Nxd5 7. Nxd5 Qxd5 8. Bd3 *
