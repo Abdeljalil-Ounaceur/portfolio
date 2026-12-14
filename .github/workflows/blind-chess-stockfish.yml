@@ -84,6 +84,9 @@ jobs:
               print(f"Game already finished: {game.headers['Result']}; Stockfish will not move.")
               raise SystemExit(0)
           board = game.end().board()
+          if board.turn == chess.WHITE:
+              print("Waiting for White to make the opening move; Stockfish plays Black.")
+              raise SystemExit(0)
           if board.is_game_over():
               raise SystemExit("Game is already over")
           fen = board.fen()
@@ -196,7 +199,7 @@ jobs:
                   "san": san,
                   "bestmove": move.uci(),
                   "engine": "Stockfish (local UCI, Elo limit 1320)",
-                  "targetElo": 1600,
+                  "targetElo": 1320,
                   "depth": move_depth,
                   "scoreCp": move_score_cp,
                   "mateIn": move_score.white().mate() if move_score else None,
