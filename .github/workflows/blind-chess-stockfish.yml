@@ -107,18 +107,69 @@ jobs:
                   "Hash": 32,
               })
 
-              # First search: Stockfish chooses its reply for the side to move.
-              move_search_started = time.monotonic()
-              move_infos = engine.analyse(board, chess.engine.Limit(time=0.5), multipv=1)
-              move_search_ms = round((time.monotonic() - move_search_started) * 1000)
-              move_info = move_infos[0]
-              move = move_info["pv"][0]
-              san = board.san(move)
-              move_score = move_info.get("score")
-              move_score_cp = move_score.white().score() if move_score else None
-              move_depth = move_info.get("depth")
-              reply_fen = board.copy()
-              reply_fen.push(move)
+              # Choose Black's move in code from several Stockfish candidates.
+          # "Good" is operationally defined as 15-90 cp worse than the best
+          # candidate from Black's perspective. If no candidate falls in this
+          # band, retain the best move rather than deliberately playing badly.
+          import secrets
+
+          move_search_started = time.monotonic()
+          move_infos = engine.analyse(
+              board, chess.engine.Limit(time=0.75), multipv=8
+          )
+          move_search_ms = round((time.monotonic() - move_search_started) * 1000)
+
+          def side_to_move_cp(info):
+              score = info.get("score")
+              return score.pov(board.turn).score(mate_score=100000) if score else None
+
+          scored_moves = []
+          for info in move_infos:
+              if not info.get("pv"):
+                  continue
+              candidate_move = info["pv"][0]
+              candidate_cp = side_to_move_cp(info)
+              if candidate_cp is not None:
+                  scored_moves.append((info, candidate_move, candidate_cp))
+
+          if not scored_moves:
+              raise SystemExit("Stockfish returned no scored legal move candidates")
+
+          best_cp = max(item[2] for item in scored_moves)
+          best_info, best_move, _ = max(scored_moves, key=lambda item: item[2])
+
+          # Preserve forced wins and reject candidates that allow a forced mate.
+          if best_cp >= 99000:
+              safe_pool = []
+          else:
+              safe_pool = [
+                  item for item in scored_moves
+                  if 15 <= best_cp - item[2] <= 90 and item[2] > -99000
+              ]
+
+          selected_info, move, selected_cp = (
+              secrets.choice(safe_pool) if safe_pool else (best_info, best_move, best_cp)
+          )
+          selection_fallback = not bool(safe_pool)
+          selected_loss_cp = best_cp - selected_cp
+          selection_candidates = [
+              {
+                  "san": board.san(candidate_move),
+                  "uci": candidate_move.uci(),
+                  "scoreCpForBlack": candidate_cp,
+                  "lossFromBestCp": best_cp - candidate_cp,
+                  "depth": info.get("depth")
+              }
+              for info, candidate_move, candidate_cp in scored_moves
+          ]
+
+          move_info = selected_info
+          san = board.san(move)
+          move_score = move_info.get("score")
+          move_score_cp = move_score.white().score() if move_score else None
+          move_depth = move_info.get("depth")
+          reply_fen = board.copy()
+          reply_fen.push(move)
 
               # Second search: analyze the position after Stockfish's move,
               # so these five candidates are for the human's next turn.
@@ -200,6 +251,14 @@ jobs:
                   "bestmove": move.uci(),
                   "engine": "Stockfish (local UCI, Elo limit 1320)",
                   "targetElo": 1320,
+                  "moveSelection": {
+                      "policy": "good_moves_only",
+                      "selectionMethod": "code_random_choice",
+                      "acceptableLossFromBestCp": {"min": 15, "max": 90},
+                      "selectedLossFromBestCp": selected_loss_cp,
+                      "fallbackToBest": selection_fallback,
+                      "analyzedCandidates": selection_candidates
+                  },
                   "depth": move_depth,
                   "scoreCp": move_score_cp,
                   "mateIn": move_score.white().mate() if move_score else None,
