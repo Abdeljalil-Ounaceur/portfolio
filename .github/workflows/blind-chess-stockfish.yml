@@ -121,7 +121,7 @@ jobs:
 
           def side_to_move_cp(info):
               score = info.get("score")
-              return score.pov(board.turn).score(mate_score=100000) if score else None
+              return score.pov(board.turn).score(mate_score=100000) if score is not None else None
 
           scored_moves = []
           for info in move_infos:
