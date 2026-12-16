@@ -1,16 +1,16 @@
 {
-  "fen": "rn1qk1nr/5pp1/2ppb2p/1p6/1p2P3/2PB1N2/PP3PPP/RN1Q1RK1 b kq - 0 10",
-  "replyFen": "rn1qk2r/4npp1/2ppb2p/1p6/1p2P3/2PB1N2/PP3PPP/RN1Q1RK1 w kq - 1 11",
-  "boardText": "8 | \u2656  \u2658  \u00b7  \u2655  \u2654  \u00b7  \u00b7  \u2656\n7 | \u00b7  \u00b7  \u00b7  \u00b7  \u2658  \u2659  \u2659  \u00b7\n6 | \u00b7  \u00b7  \u2659  \u2659  \u2657  \u00b7  \u00b7  \u2659\n5 | \u00b7  \u2659  \u00b7  \u00b7  \u00b7  \u00b7  \u00b7  \u00b7\n4 | \u00b7  \u2659  \u00b7  \u00b7  \u265f  \u00b7  \u00b7  \u00b7\n3 | \u00b7  \u00b7  \u265f  \u265d  \u00b7  \u265e  \u00b7  \u00b7\n2 | \u265f  \u265f  \u00b7  \u00b7  \u00b7  \u265f  \u265f  \u265f\n1 | \u265c  \u265e  \u00b7  \u265b  \u00b7  \u265c  \u265a  \u00b7\n    a  b  c  d  e  f  g  h",
+  "fen": "rn1qk2r/4npp1/2ppb2p/1p6/1p2P3/1PPB1N2/P4PPP/RN1Q1RK1 b kq - 0 11",
+  "replyFen": "rn1qk2r/5pp1/2ppb1np/1p6/1p2P3/1PPB1N2/P4PPP/RN1Q1RK1 w kq - 1 12",
+  "boardText": "8 | \u2656  \u2658  \u00b7  \u2655  \u2654  \u00b7  \u00b7  \u2656\n7 | \u00b7  \u00b7  \u00b7  \u00b7  \u00b7  \u2659  \u2659  \u00b7\n6 | \u00b7  \u00b7  \u2659  \u2659  \u2657  \u00b7  \u2658  \u2659\n5 | \u00b7  \u2659  \u00b7  \u00b7  \u00b7  \u00b7  \u00b7  \u00b7\n4 | \u00b7  \u2659  \u00b7  \u00b7  \u265f  \u00b7  \u00b7  \u00b7\n3 | \u00b7  \u265f  \u265f  \u265d  \u00b7  \u265e  \u00b7  \u00b7\n2 | \u265f  \u00b7  \u00b7  \u00b7  \u00b7  \u265f  \u265f  \u265f\n1 | \u265c  \u265e  \u00b7  \u265b  \u00b7  \u265c  \u265a  \u00b7\n    a  b  c  d  e  f  g  h",
   "positionWdl": {
-    "whiteWin": 17.4,
-    "draw": 82.3,
-    "blackWin": 0.3
+    "whiteWin": 4.6,
+    "draw": 94.2,
+    "blackWin": 1.2
   },
-  "pgnSha": "f33ac2e519cec0683ebf70cf4236c6611d72b3f4",
-  "uci": "g8e7",
-  "san": "Ne7",
-  "bestmove": "g8e7",
+  "pgnSha": "6b28d5eac54b727d99d9764f44a29ff1843309ad",
+  "uci": "e7g6",
+  "san": "Ng6",
+  "bestmove": "e7g6",
   "engine": "Stockfish (local UCI, Elo limit 1320)",
   "targetElo": 1320,
   "moveSelection": {
@@ -20,389 +20,388 @@
       "min": 15,
       "max": 90
     },
-    "selectedLossFromBestCp": 37,
+    "selectedLossFromBestCp": 18,
     "fallbackToBest": false,
     "analyzedCandidates": [
       {
         "san": "bxc3",
         "uci": "b4c3",
-        "scoreCpForBlack": -16,
+        "scoreCpForBlack": -3,
         "lossFromBestCp": 0,
-        "depth": 12
-      },
-      {
-        "san": "Rxa2",
-        "uci": "a8a2",
-        "scoreCpForBlack": -20,
-        "lossFromBestCp": 4,
-        "depth": 12
-      },
-      {
-        "san": "Nf6",
-        "uci": "g8f6",
-        "scoreCpForBlack": -21,
-        "lossFromBestCp": 5,
-        "depth": 12
-      },
-      {
-        "san": "Qf6",
-        "uci": "d8f6",
-        "scoreCpForBlack": -41,
-        "lossFromBestCp": 25,
-        "depth": 12
-      },
-      {
-        "san": "Ne7",
-        "uci": "g8e7",
-        "scoreCpForBlack": -53,
-        "lossFromBestCp": 37,
-        "depth": 12
+        "depth": 13
       },
       {
         "san": "Na6",
         "uci": "b8a6",
-        "scoreCpForBlack": -69,
-        "lossFromBestCp": 53,
+        "scoreCpForBlack": -14,
+        "lossFromBestCp": 11,
+        "depth": 12
+      },
+      {
+        "san": "Ng6",
+        "uci": "e7g6",
+        "scoreCpForBlack": -21,
+        "lossFromBestCp": 18,
+        "depth": 12
+      },
+      {
+        "san": "Qa5",
+        "uci": "d8a5",
+        "scoreCpForBlack": -30,
+        "lossFromBestCp": 27,
+        "depth": 12
+      },
+      {
+        "san": "Bg4",
+        "uci": "e6g4",
+        "scoreCpForBlack": -36,
+        "lossFromBestCp": 33,
+        "depth": 12
+      },
+      {
+        "san": "O-O",
+        "uci": "e8g8",
+        "scoreCpForBlack": -54,
+        "lossFromBestCp": 51,
+        "depth": 12
+      },
+      {
+        "san": "Qb6",
+        "uci": "d8b6",
+        "scoreCpForBlack": -54,
+        "lossFromBestCp": 51,
         "depth": 12
       },
       {
         "san": "Nd7",
         "uci": "b8d7",
-        "scoreCpForBlack": -77,
-        "lossFromBestCp": 61,
-        "depth": 12
-      },
-      {
-        "san": "Ra7",
-        "uci": "a8a7",
-        "scoreCpForBlack": -78,
+        "scoreCpForBlack": -65,
         "lossFromBestCp": 62,
-        "depth": 11
+        "depth": 12
       }
     ]
   },
   "depth": 12,
-  "scoreCp": 53,
+  "scoreCp": 21,
   "mateIn": null,
   "pv": [
     "c3b4",
-    "a8a2",
-    "a1a2",
-    "e6a2",
-    "b2b3",
-    "a2b1",
-    "d3b1",
-    "e8g8",
-    "d1d3",
-    "e7g6",
-    "f1d1",
-    "b8a6",
-    "e4e5",
-    "d6d5",
-    "d3c3",
-    "d8c7"
+    "d8f6"
   ],
   "pvSan": [
     "cxb4",
-    "Rxa2",
-    "Rxa2",
-    "Bxa2",
-    "b3",
-    "Bxb1",
-    "Bxb1",
-    "O-O",
-    "Qd3",
-    "Ng6",
-    "Rd1",
-    "Na6",
-    "e5",
-    "d5",
-    "Qc3",
-    "Qc7"
+    "Qf6"
   ],
   "candidates": [
     {
       "san": "cxb4",
       "uci": "c3b4",
-      "scoreCp": 56,
+      "scoreCp": 18,
       "wdl": {
-        "whiteWin": 17.4,
-        "draw": 82.3,
-        "blackWin": 0.3
+        "whiteWin": 4.6,
+        "draw": 94.2,
+        "blackWin": 1.2
       },
-      "depth": 13,
+      "depth": 14,
       "pv": [
         "c3b4",
-        "a8a2",
-        "a1a2",
-        "e6a2",
-        "b2b3",
-        "a2b1",
-        "d3b1",
-        "e8g8",
-        "d1d3",
-        "e7g6",
-        "f1d1",
-        "b8a6",
-        "e4e5",
-        "d6d5",
-        "d3c3",
-        "d8c7"
+        "d8f6"
       ],
       "pvSan": [
         "cxb4",
-        "Rxa2",
-        "Rxa2",
-        "Bxa2",
-        "b3",
-        "Bxb1",
-        "Bxb1",
-        "O-O",
-        "Qd3",
-        "Ng6",
-        "Rd1",
-        "Na6",
-        "e5",
-        "d5",
-        "Qc3",
-        "Qc7"
+        "Qf6"
       ],
       "why": {
         "type": "engine_principal_variation",
-        "text": "Stockfish searched this continuation: cxb4 Rxa2 Rxa2 Bxa2 b3 Bxb1 Bxb1 O-O Qd3 Ng6 Rd1 Na6 e5 d5 Qc3 Qc7",
+        "text": "Stockfish searched this continuation: cxb4 Qf6",
         "lineSan": [
           "cxb4",
+          "Qf6"
+        ]
+      }
+    },
+    {
+      "san": "Qd2",
+      "uci": "d1d2",
+      "scoreCp": 7,
+      "wdl": {
+        "whiteWin": 3.1,
+        "draw": 95.0,
+        "blackWin": 1.9
+      },
+      "depth": 13,
+      "pv": [
+        "d1d2",
+        "d8f6",
+        "c3b4",
+        "f6a1",
+        "b1c3",
+        "a8a2",
+        "f1a1",
+        "a2d2",
+        "f3d2",
+        "g6e5",
+        "d3f1",
+        "g7g5",
+        "c3e2",
+        "e8d7",
+        "a1a7",
+        "d7c8"
+      ],
+      "pvSan": [
+        "Qd2",
+        "Qf6",
+        "cxb4",
+        "Qxa1",
+        "Nc3",
+        "Rxa2",
+        "Rxa1",
+        "Rxd2",
+        "Nxd2",
+        "Ne5",
+        "Bf1",
+        "g5",
+        "Ne2",
+        "Kd7",
+        "Ra7+",
+        "Kc8"
+      ],
+      "why": {
+        "type": "engine_principal_variation",
+        "text": "Stockfish searched this continuation: Qd2 Qf6 cxb4 Qxa1 Nc3 Rxa2 Rxa1 Rxd2 Nxd2 Ne5 Bf1 g5 Ne2 Kd7 Ra7+ Kc8",
+        "lineSan": [
+          "Qd2",
+          "Qf6",
+          "cxb4",
+          "Qxa1",
+          "Nc3",
           "Rxa2",
-          "Rxa2",
-          "Bxa2",
-          "b3",
-          "Bxb1",
-          "Bxb1",
+          "Rxa1",
+          "Rxd2",
+          "Nxd2",
+          "Ne5",
+          "Bf1",
+          "g5",
+          "Ne2",
+          "Kd7",
+          "Ra7+",
+          "Kc8"
+        ]
+      }
+    },
+    {
+      "san": "Be2",
+      "uci": "d3e2",
+      "scoreCp": -1,
+      "wdl": {
+        "whiteWin": 2.3,
+        "draw": 95.2,
+        "blackWin": 2.5
+      },
+      "depth": 13,
+      "pv": [
+        "d3e2",
+        "b4c3",
+        "b1c3",
+        "e8g8",
+        "d1d2",
+        "b5b4",
+        "c3a4",
+        "c6c5",
+        "f1d1",
+        "b8c6",
+        "e4e5",
+        "g6e5",
+        "f3e5",
+        "d6e5",
+        "a4c5",
+        "c6d4"
+      ],
+      "pvSan": [
+        "Be2",
+        "bxc3",
+        "Nxc3",
+        "O-O",
+        "Qd2",
+        "b4",
+        "Na4",
+        "c5",
+        "Rfd1",
+        "Nc6",
+        "e5",
+        "Ngxe5",
+        "Nxe5",
+        "dxe5",
+        "Nxc5",
+        "Nd4"
+      ],
+      "why": {
+        "type": "engine_principal_variation",
+        "text": "Stockfish searched this continuation: Be2 bxc3 Nxc3 O-O Qd2 b4 Na4 c5 Rfd1 Nc6 e5 Ngxe5 Nxe5 dxe5 Nxc5 Nd4",
+        "lineSan": [
+          "Be2",
+          "bxc3",
+          "Nxc3",
           "O-O",
-          "Qd3",
-          "Ng6",
-          "Rd1",
-          "Na6",
+          "Qd2",
+          "b4",
+          "Na4",
+          "c5",
+          "Rfd1",
+          "Nc6",
           "e5",
-          "d5",
-          "Qc3",
-          "Qc7"
+          "Ngxe5",
+          "Nxe5",
+          "dxe5",
+          "Nxc5",
+          "Nd4"
         ]
       }
     },
     {
       "san": "Nd4",
       "uci": "f3d4",
-      "scoreCp": 43,
+      "scoreCp": -4,
       "wdl": {
-        "whiteWin": 11.6,
-        "draw": 87.9,
-        "blackWin": 0.5
+        "whiteWin": 2.1,
+        "draw": 95.1,
+        "blackWin": 2.8
       },
       "depth": 13,
       "pv": [
         "f3d4",
+        "d8f6",
+        "d3e2",
+        "g6f4",
+        "f1e1",
         "b4c3",
         "b1c3",
-        "e6c8",
-        "b2b4",
+        "b5b4",
+        "c3a4",
         "e8g8",
+        "e2f1",
+        "f8d8",
         "d1d2",
-        "d8b6",
-        "d4c2",
-        "b8d7",
-        "d3e2"
+        "c6c5",
+        "d4e6",
+        "f4e6"
       ],
       "pvSan": [
         "Nd4",
+        "Qf6",
+        "Be2",
+        "Nf4",
+        "Re1",
         "bxc3",
         "Nxc3",
-        "Bc8",
         "b4",
+        "Na4",
         "O-O",
+        "Bf1",
+        "Rd8",
         "Qd2",
-        "Qb6",
-        "Nc2",
-        "Nd7",
-        "Be2"
+        "c5",
+        "Nxe6",
+        "Nxe6"
       ],
       "why": {
         "type": "engine_principal_variation",
-        "text": "Stockfish searched this continuation: Nd4 bxc3 Nxc3 Bc8 b4 O-O Qd2 Qb6 Nc2 Nd7 Be2",
+        "text": "Stockfish searched this continuation: Nd4 Qf6 Be2 Nf4 Re1 bxc3 Nxc3 b4 Na4 O-O Bf1 Rd8 Qd2 c5 Nxe6 Nxe6",
         "lineSan": [
           "Nd4",
+          "Qf6",
+          "Be2",
+          "Nf4",
+          "Re1",
           "bxc3",
           "Nxc3",
-          "Bc8",
           "b4",
+          "Na4",
           "O-O",
+          "Bf1",
+          "Rd8",
           "Qd2",
-          "Qb6",
-          "Nc2",
-          "Nd7",
-          "Be2"
+          "c5",
+          "Nxe6",
+          "Nxe6"
         ]
       }
     },
     {
-      "san": "a4",
-      "uci": "a2a4",
-      "scoreCp": 25,
+      "san": "Re1",
+      "uci": "f1e1",
+      "scoreCp": -16,
       "wdl": {
-        "whiteWin": 6.3,
-        "draw": 92.6,
-        "blackWin": 1.1
+        "whiteWin": 1.3,
+        "draw": 94.4,
+        "blackWin": 4.3
       },
       "depth": 13,
       "pv": [
-        "a2a4",
-        "b4a3",
-        "a1a3",
-        "b8d7",
-        "a3a8",
-        "d8a8",
+        "f1e1",
+        "d8f6",
         "f3d4",
-        "e8g8",
-        "b1d2",
-        "g8h8",
-        "f2f4"
-      ],
-      "pvSan": [
-        "a4",
-        "bxa3",
-        "Rxa3",
-        "Nd7",
-        "Rxa8",
-        "Qxa8",
-        "Nd4",
-        "O-O",
-        "Nd2",
-        "Kh8",
-        "f4"
-      ],
-      "why": {
-        "type": "engine_principal_variation",
-        "text": "Stockfish searched this continuation: a4 bxa3 Rxa3 Nd7 Rxa8 Qxa8 Nd4 O-O Nd2 Kh8 f4",
-        "lineSan": [
-          "a4",
-          "bxa3",
-          "Rxa3",
-          "Nd7",
-          "Rxa8",
-          "Qxa8",
-          "Nd4",
-          "O-O",
-          "Nd2",
-          "Kh8",
-          "f4"
-        ]
-      }
-    },
-    {
-      "san": "a3",
-      "uci": "a2a3",
-      "scoreCp": 23,
-      "wdl": {
-        "whiteWin": 5.9,
-        "draw": 93.0,
-        "blackWin": 1.1
-      },
-      "depth": 12,
-      "pv": [
-        "a2a3",
         "b4c3",
+        "e4e5",
+        "d6e5",
+        "d4e6",
+        "f6e6",
+        "d3g6",
+        "f7g6",
         "b1c3",
-        "b8d7",
-        "d3e2",
-        "d8b8",
-        "f3d4",
-        "e6c4",
-        "b2b4"
-      ],
-      "pvSan": [
-        "a3",
-        "bxc3",
-        "Nxc3",
-        "Nd7",
-        "Be2",
-        "Qb8",
-        "Nd4",
-        "Bc4",
-        "b4"
-      ],
-      "why": {
-        "type": "engine_principal_variation",
-        "text": "Stockfish searched this continuation: a3 bxc3 Nxc3 Nd7 Be2 Qb8 Nd4 Bc4 b4",
-        "lineSan": [
-          "a3",
-          "bxc3",
-          "Nxc3",
-          "Nd7",
-          "Be2",
-          "Qb8",
-          "Nd4",
-          "Bc4",
-          "b4"
-        ]
-      }
-    },
-    {
-      "san": "h3",
-      "uci": "h2h3",
-      "scoreCp": 12,
-      "wdl": {
-        "whiteWin": 4.0,
-        "draw": 94.3,
-        "blackWin": 1.7
-      },
-      "depth": 12,
-      "pv": [
-        "h2h3",
-        "a8a2",
-        "a1a2",
-        "e6a2",
-        "c3b4",
         "e8g8",
-        "b1c3",
-        "a2e6",
-        "d3e2",
-        "e7g6"
+        "a2a4",
+        "b8d7",
+        "h2h3",
+        "d7c5"
       ],
       "pvSan": [
-        "h3",
-        "Rxa2",
-        "Rxa2",
-        "Bxa2",
-        "cxb4",
+        "Re1",
+        "Qf6",
+        "Nd4",
+        "bxc3",
+        "e5",
+        "dxe5",
+        "Nxe6",
+        "Qxe6",
+        "Bxg6",
+        "fxg6",
+        "Nxc3",
         "O-O",
-        "Nc3",
-        "Be6",
-        "Be2",
-        "Ng6"
+        "a4",
+        "Nd7",
+        "h3",
+        "Nc5"
       ],
       "why": {
         "type": "engine_principal_variation",
-        "text": "Stockfish searched this continuation: h3 Rxa2 Rxa2 Bxa2 cxb4 O-O Nc3 Be6 Be2 Ng6",
+        "text": "Stockfish searched this continuation: Re1 Qf6 Nd4 bxc3 e5 dxe5 Nxe6 Qxe6 Bxg6 fxg6 Nxc3 O-O a4 Nd7 h3 Nc5",
         "lineSan": [
-          "h3",
-          "Rxa2",
-          "Rxa2",
-          "Bxa2",
-          "cxb4",
+          "Re1",
+          "Qf6",
+          "Nd4",
+          "bxc3",
+          "e5",
+          "dxe5",
+          "Nxe6",
+          "Qxe6",
+          "Bxg6",
+          "fxg6",
+          "Nxc3",
           "O-O",
-          "Nc3",
-          "Be6",
-          "Be2",
-          "Ng6"
+          "a4",
+          "Nd7",
+          "h3",
+          "Nc5"
         ]
       }
     }
   ],
-  "candidateDepth": 13,
+  "candidateDepth": 14,
   "timingsMs": {
-    "engineStartup": 421,
-    "moveSearch": 762,
+    "engineStartup": 151,
+    "moveSearch": 758,
     "candidateSearch": 504,
-    "searchTotal": 1266
+    "searchTotal": 1262
   }
 }
